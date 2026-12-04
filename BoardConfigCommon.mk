@@ -65,7 +65,7 @@ BOARD_KERNEL_SEPARATED_DT := true
 BOARD_MKBOOTIMG_ARGS := --ramdisk_offset 0x02000000 --tags_offset 0x1e00000
 BOARD_CUSTOM_BOOTIMG := true
 BOARD_CUSTOM_BOOTIMG_MK := hardware/samsung/mkbootimg.mk
-BOARD_RAMDISK_USE_XZ := true
+BOARD_RAMDISK_USE_GZIP := true
 TARGET_KERNEL_SOURCE := kernel
 
 # Legacy BLOB Support
