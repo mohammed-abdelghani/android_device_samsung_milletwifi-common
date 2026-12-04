@@ -71,7 +71,7 @@ lockscreen.rot_override=true
 # Sensors
 ro.qc.sdk.gestures.camera=false
 ro.qc.sdk.camera.facialproc=false
-ro.qc.sdk.sensors.gestures=true
+ro.qc.sdk.sensors.gestures=false
 
 # Tethering
 net.tethering.noprovisioning=true
