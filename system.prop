@@ -20,8 +20,8 @@ vendor.voice.path.for.pcm.voip=false
 ro.bluetooth.hfp.ver=1.7
 vendor.qcom.bluetooth.soc=pronto
 qcom.bt.le_dev_pwr_class=1
-ro.bluetooth.sap=true
-ro.bluetooth.dun=true
+ro.bluetooth.sap=false
+ro.bluetooth.dun=false
 ro.qualcomm.bt.hci_transport=smd
 
 # Camera
