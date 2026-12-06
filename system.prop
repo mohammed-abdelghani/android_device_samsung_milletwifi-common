@@ -67,7 +67,8 @@ mmp.enable.3g2=true
 mm.enable.qcom_parser=37491
 persist.media.treble_omx=false
 
-# Memory optimizations
+# Memory
+ro.config.low_ram=true
 ro.vendor.qti.am.reschedule_service=true
 
 # Perf
