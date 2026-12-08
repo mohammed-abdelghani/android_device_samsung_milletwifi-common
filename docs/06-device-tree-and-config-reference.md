@@ -68,12 +68,12 @@
 | `wifi.interface` | `wlan0` | Wi-Fi interface name. |
 | `dalvik.vm.heapsize` | `256m` | Dalvik heap cap tuned for 1.5 GB RAM. |
 
-## fstab.qcom (lineage-18.1)
+## fstab.qcom (main)
 
 | Partition | Mount | Flags of note |
 | --------- | ----- | ------------- |
-| system | `/system` ext4 ro | `wait,first_stage_mount` |
-| userdata | `/data` ext4 | `check,formattable,latemount,encryptable=footer,length=-16384,reservedsize=128M` |
+| system | `/system` ext4 ro | `wait,recoveryonly,first_stage_mount` |
+| userdata | `/data` ext4 | `check,formattable,latemount,encryptable=footer,length=-16384` |
 | cache | `/cache` ext4 | `check,formattable` |
 | apnhlos | `/firmware` vfat ro | firmware partition |
 | modem | `/firmware-modem` vfat ro | modem firmware |
@@ -168,12 +168,13 @@
 | `wifi.interface` | `wlan0` | اسم واجهة Wi-Fi. |
 | `dalvik.vm.heapsize` | `256m` | سقف heap لـ Dalvik مضبوط لـ 1.5 جيجابايت RAM. |
 
-## fstab.qcom (‏lineage-18.1)
+
+## fstab.qcom (‏main)
 
 | القسم | نقطة التركيب | أبرز الأعلام |
 | ----- | ------------ | ------------ |
-| system | `/system` ext4 ro | `wait,first_stage_mount` |
-| userdata | `/data` ext4 | `check,formattable,latemount,encryptable=footer,length=-16384,reservedsize=128M` |
+| system | `/system` ext4 ro | `wait,recoveryonly,first_stage_mount` |
+| userdata | `/data` ext4 | `check,formattable,latemount,encryptable=footer,length=-16384` |
 | cache | `/cache` ext4 | `check,formattable` |
 | apnhlos | `/firmware` vfat ro | قسم firmware |
 | modem | `/firmware-modem` vfat ro | firmware المودم |
@@ -184,6 +185,7 @@
 | zram | swap | `zramsize=50%,max_comp_streams=4,swapprio=10,notrim` |
 
 يختلف `main` في fstab فقط: ينقصه `reservedsize=128M` على `/data` و`recoveryonly` على `/system` وعلى boot/recovery.
+
 
 ## إضافات sepolicy
 

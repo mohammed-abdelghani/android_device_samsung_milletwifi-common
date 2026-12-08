@@ -30,7 +30,7 @@ adb shell cat /proc/mounts | grep -E 'system|data|cache|efs|persist'
 adb shell df -h /data
 ```
 
-Expected: `/data` mounted with `encryptable=footer` metadata reservation (128 MiB reserved on this branch) and zram swap active at 50% of RAM.
+Expected: `/data` mounted with `encryptable=footer` metadata encryption and zram swap active at 50% of RAM.
 
 ## Audio and media checks (not executed)
 
@@ -85,7 +85,7 @@ adb shell cat /proc/mounts | grep -E 'system|data|cache|efs|persist'
 adb shell df -h /data
 ```
 
-المتوقع: تركيب `/data` مع حجز بيانات `encryptable=footer` الوصفية (‏128 ميغابايت محجوزة في هذا الفرع) ومبادلة zram نشطة بنسبة 50% من RAM.
+المتوقع: تركيب `/data` مع تشفير بيانات `encryptable=footer` ومبادلة zram نشطة بنسبة 50% من RAM.
 
 ## فحوصات الصوت والوسائط (غير منفَّذة)
 
