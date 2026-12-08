@@ -7,7 +7,7 @@
 
 ## Purpose
 
-This document describes how the files in this common tree participate in a LineageOS 18.1 build for the milletwifi device family. Per-device trees inherit from it; it in turn inherits from `device/samsung/msm8226-common` (see `lineage.dependencies`).
+This document describes how the files in this common tree participate in a crDroid 11 build for the milletwifi device family. Per-device trees inherit from it; it in turn inherits from `device/samsung/msm8226-common` (see the device manifest).
 
 ## Components
 
@@ -18,7 +18,7 @@ This document describes how the files in this common tree participate in a Linea
 | `Android.mk` / `Android.bp` | Build guard: subdirectories are only included when `TARGET_DEVICE` is `milletwifi`; the Soong namespace imports `device/samsung/msm8226-common`. |
 | `manifest.xml` | HIDL manifest: `android.hardware.light` 2.0 (`ILight`) and `vendor.lineage.livedisplay` 2.0 (`IDisplayColorCalibration`, `IReadingEnhancement`). |
 | `radio/single/` | Single-SIM radio configuration: `board.mk` adds the radio system properties and manifest; `manifest.xml` declares `android.hardware.radio` 1.1 (`IRadio`, `ISap` on `slot1`) and `android.hardware.radio.deprecated` 1.0 (`IOemHook`); `system.prop` sets `rild.libpath=/vendor/lib/libsec-ril.so` and related RIL properties. |
-| `system.prop` | Runtime properties: audio tuning, Bluetooth profile disables, camera flag, Dalvik heap sizes for the 1.5 GB device, GPS, HDMI, HWUI renderer (`skiagl`), media stagefright flags, `ro.config.low_ram=true`, sensor gesture disables, `ro.lineage.build.vendor_security_patch=2017-08-01`, Wi-Fi interface. |
+| `system.prop` | Runtime properties: audio tuning, Bluetooth profile disables, camera flag, Dalvik heap sizes for the 1.5 GB device, GPS, HDMI, HWUI renderer (`skiagl`), media stagefright flags, `ro.config.low_ram=true`, sensor gesture disables, `ro.crdroid.build.vendor_security_patch=2017-08-01`, Wi-Fi interface. |
 | `rootdir/etc/fstab.qcom` | First-stage fstab for eMMC partitions (`msm_sdcc.1`): system, userdata (with `reservedsize=128M` and `encryptable=footer` on this branch), cache, firmware (apnhlos, modem), persist, efs, misc (fota), boot, recovery; vold-managed SD/USB; zram swap at 50%. |
 | `rootdir/etc/init.target.rc` | Init script installed to the ramdisk. |
 | `init/init_millet.cpp` | `vendor_load_properties()` hook (BSD-3-Clause): reads `ro.bootloader`; for `T330XX*` bootloaders it sets the build fingerprint, device `milletwifi`, model `SM-T330`, and Wi-Fi-only properties. Built as `libinit_millet` (`TARGET_INIT_VENDOR_LIB`). |
@@ -31,7 +31,7 @@ This document describes how the files in this common tree participate in a Linea
 | `libshims/` | `libshim_binder` and `libshim_sr130pc20` (camera shim for `libmmcamera_sr130pc20.so`); binder shim also mapped for `libperipheral_client.so` via `TARGET_LD_SHIM_LIBS`. |
 | `include/` | C headers: `device_perms.h`, `samsung_lights.h`, `telephony/ril.h`. |
 | `sepolicy/` | `BOARD_VENDOR_SEPOLICY_DIRS` addition; `kernel.te` allows the kernel domain to write the `audio_device` char device (Samsung firmware upload via `/dev/ttyHS3` for the ES705 codec); `tee.te`/`file.te` define `vfsspi_data_file`; `file_contexts` labels `/firmware-modem` and `/tombstones` as `firmware_file`. |
-| `overlay/`, `overlay-lineage/` | Resource overlays for framework, SettingsProvider, Tethering, Wi-Fi service, Settings, Snap, and LineageOS SDK config. |
+| `overlay/`, `overlay-lineage/` | Resource overlays for framework, SettingsProvider, Tethering, Wi-Fi service, Settings, Snap, and lineage-sdk config (crDroid fork). |
 | `common-proprietary-files.txt` | Blob list (about 175 entries) consumed by `extract-files.sh`/`setup-makefiles.sh`; entries may pin SHA-1 hashes. |
 | `extract-files.sh`, `setup-makefiles.sh` | Extraction and makefile generation; require `DEVICE_COMMON`/`DEVICE`/`VENDOR` from the calling device tree, source `tools/extract-utils/extract_utils.sh`, and chain into `msm8226-common` scripts. |
 
@@ -50,7 +50,7 @@ device/samsung/msm8226-common             (external dependency)
 ## Boundaries
 
 - No kernel source, no DTS files, and no binary blobs are stored here; blobs are produced under `vendor/samsung/` by the scripts.
-- `msm8226-common` is an external repository required by `lineage.dependencies` and the script chaining.
+- `msm8226-common` is an external repository required by the device manifest and the script chaining.
 
 ---
 
@@ -62,7 +62,7 @@ device/samsung/msm8226-common             (external dependency)
 
 ## الغرض
 
-تصف هذه الوثيقة كيفية مشاركة ملفات هذه الشجرة المشتركة في بناء LineageOS 18.1 لعائلة أجهزة milletwifi. أشجار الأجهزة الفردية ترث منها؛ وهي بدورها ترث من `device/samsung/msm8226-common` (راجع `lineage.dependencies`).
+تصف هذه الوثيقة كيفية مشاركة ملفات هذه الشجرة المشتركة في بناء crDroid 11 لعائلة أجهزة milletwifi. أشجار الأجهزة الفردية ترث منها؛ وهي بدورها ترث من `device/samsung/msm8226-common` (راجع the device manifest).
 
 ## المكوّنات
 
@@ -73,7 +73,7 @@ device/samsung/msm8226-common             (external dependency)
 | `Android.mk` / `Android.bp` | حارس البناء: لا تُضمَّن المجلدات الفرعية إلا عندما يكون `TARGET_DEVICE` هو `milletwifi`؛ ونطاق Soong يستورد `device/samsung/msm8226-common`. |
 | `manifest.xml` | بيان HIDL: `android.hardware.light` 2.0 (`ILight`) و`vendor.lineage.livedisplay` 2.0 (`IDisplayColorCalibration`، `IReadingEnhancement`). |
 | `radio/single/` | تهيئة راديو SIM واحدة: يضيف `board.mk` خصائص راديو النظام والـ manifest؛ ويصرّح `manifest.xml` عن `android.hardware.radio` 1.1 (`IRadio`، `ISap` على `slot1`) و`android.hardware.radio.deprecated` 1.0 (`IOemHook`)؛ ويضبط `system.prop` القيمة `rild.libpath=/vendor/lib/libsec-ril.so` وخصائص RIL ذات الصلة. |
-| `system.prop` | خصائص وقت التشغيل: ضبط الصوت، وتعطيل ملفات بلوتوث، وعلم الكاميرا، وأحجام heap لـ Dalvik للجهاز ذا 1.5 جيجابايت، وGPS، وHDMI، وعارض HWUI (`skiagl`)، وأعلام stagefright للوسائط، و`ro.config.low_ram=true`، وتعطيل إيماءات الحساسات، و`ro.lineage.build.vendor_security_patch=2017-08-01`، وواجهة Wi-Fi. |
+| `system.prop` | خصائص وقت التشغيل: ضبط الصوت، وتعطيل ملفات بلوتوث، وعلم الكاميرا، وأحجام heap لـ Dalvik للجهاز ذا 1.5 جيجابايت، وGPS، وHDMI، وعارض HWUI (`skiagl`)، وأعلام stagefright للوسائط، و`ro.config.low_ram=true`، وتعطيل إيماءات الحساسات، و`ro.crdroid.build.vendor_security_patch=2017-08-01`، وواجهة Wi-Fi. |
 | `rootdir/etc/fstab.qcom` | fstab للمرحلة الأولى لأقسام eMMC (`msm_sdcc.1`): system، وuserdata (مع `reservedsize=128M` و`encryptable=footer` في هذا الفرع)، وcache، وfirmware (‏apnhlos، modem)، وpersist، وefs، وmisc (‏fota)، وboot، وrecovery؛ وأحجام SD/USB عبر vold؛ ومبادلة zram بنسبة 50%. |
 | `rootdir/etc/init.target.rc` | سكربت init يُثبَّت في ramdisk. |
 | `init/init_millet.cpp` | خطاف `vendor_load_properties()` (‏BSD-3-Clause): يقرأ `ro.bootloader`؛ ولمُحمِّلات `T330XX*` يضبط بصمة البناء والجهاز `milletwifi` والطراز `SM-T330` وخصائص Wi-Fi-only. يُبنى كـ `libinit_millet` (`TARGET_INIT_VENDOR_LIB`). |
@@ -86,7 +86,7 @@ device/samsung/msm8226-common             (external dependency)
 | `libshims/` | `libshim_binder` و`libshim_sr130pc20` (‏تجسير كاميرا لـ `libmmcamera_sr130pc20.so`)؛ ويُربط تجسير binder أيضًا لـ `libperipheral_client.so` عبر `TARGET_LD_SHIM_LIBS`. |
 | `include/` | ترويسات C: `device_perms.h` و`samsung_lights.h` و`telephony/ril.h`. |
 | `sepolicy/` | إضافة `BOARD_VENDOR_SEPOLICY_DIRS`؛ يسمح `kernel.te` لنطاق النواة بالكتابة على جهاز `audio_device` الطرفي (‏رفع firmware من Samsung عبر `/dev/ttyHS3` لمرمّز ES705)؛ ويعرّف `tee.te`/`file.te` النوع `vfsspi_data_file`؛ ويضع `file_contexts` تسميات على `/firmware-modem` و`/tombstones` كـ `firmware_file`. |
-| `overlay/`، `overlay-lineage/` | تراكبات موارد لـ framework وSettingsProvider وTethering وخدمة Wi-Fi وSettings وSnap وتهيئة LineageOS SDK. |
+| `overlay/`، `overlay-lineage/` | تراكبات موارد لـ framework وSettingsProvider وTethering وخدمة Wi-Fi وSettings وSnap وتهيئة lineage-sdk (‏فرع crDroid). |
 | `common-proprietary-files.txt` | قائمة blobs (‏نحو 175 مدخلًا) يستهلكها `extract-files.sh`/`setup-makefiles.sh`؛ وقد تثبّت بعض المدخلات بصمات SHA-1. |
 | `extract-files.sh`، `setup-makefiles.sh` | الاستخراج وتوليد ملفات makefiles؛ تتطلب `DEVICE_COMMON`/`DEVICE`/`VENDOR` من شجرة الجهاز المستدعية، وتستدعي `tools/extract-utils/extract_utils.sh`، وتتصل بسكربتات `msm8226-common`. |
 
@@ -105,6 +105,6 @@ device/samsung/msm8226-common             (تبعية خارجية)
 ## الحدود
 
 - لا توجد شيفرة نواة ولا ملفات DTS ولا ملفات ثنائية مخزّنة هنا؛ تُنتَج الـ blobs تحت `vendor/samsung/` عبر السكربتات.
-- `msm8226-common` مستودع خارجي تتطلبه `lineage.dependencies` وتسلسل السكربتات.
+- `msm8226-common` مستودع خارجي تتطلبه the device manifest وتسلسل السكربتات.
 
 </div>
