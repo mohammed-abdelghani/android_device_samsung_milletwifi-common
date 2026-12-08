@@ -35,15 +35,13 @@ See [docs/01-architecture.md](docs/01-architecture.md) for component roles.
 
 ## Architecture
 
-```
-+---------------------+     +--------------------------+     +----------------------+
-| Per-device tree     | --> |  milletwifi-common       | --> | msm8226-common       |
-| (e.g. milletwifi)   |     |  (this repository)       |     | (BoardConfig, radio) |
-+---------------------+     +--------------------------+     +----------------------+
-          |                            |                              |
-          v                            v                              v
-   product makefiles            shared config, blobs,          base MSM8226
-   + overlays                   audio/media/sepolicy          platform files
+```mermaid
+flowchart LR
+    PDT["Per-device tree<br/>(e.g. milletwifi)"] --> C["milletwifi-common<br/>(this repository)"]
+    C --> M["msm8226-common<br/>(BoardConfig, radio)"]
+    PDT --> PM["product makefiles<br/>+ overlays"]
+    C --> SC["shared config, blobs,<br/>audio/media/sepolicy"]
+    M --> BP["base MSM8226<br/>platform files"]
 ```
 
 This repository is the middle layer: device trees inherit `millet.mk` and `BoardConfigCommon.mk` from it, while it in turn inherits from `msm8226-common`.
