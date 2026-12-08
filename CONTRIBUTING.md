@@ -7,7 +7,7 @@
 
 ## How to contribute
 
-Submit changes as pull requests to the GitHub repository (`github.com/mohammed-abdelghani/android_device_samsung_milletwifi-common`), targeting `crdroid-11`.
+Submit changes as pull requests to the GitHub repository (`github.com/mohammed-abdelghani/android_device_samsung_milletwifi-common`), targeting `pe-11`.
 
 ## Change guidelines
 
@@ -31,7 +31,7 @@ Follow the existing history: short imperative subjects such as `fstab: reserve m
 
 ## كيفية المساهمة
 
-قدّم التغييرات كطلبات سحب إلى مستودع GitHub (`github.com/mohammed-abdelghani/android_device_samsung_milletwifi-common`) مستهدفًا فرع `crdroid-11`.
+قدّم التغييرات كطلبات سحب إلى مستودع GitHub (`github.com/mohammed-abdelghani/android_device_samsung_milletwifi-common`) مستهدفًا فرع `pe-11`.
 
 ## إرشادات التغيير
 

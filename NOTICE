@@ -8,8 +8,8 @@
 ## Copyright and attribution
 
 - Most files are licensed under the Apache License, Version 2.0.
-- `init/init_millet.cpp` carries a BSD-3-Clause license header (The Linux Foundation / crDroid Project).
-- File headers reference the crDroid Project and the CyanogenMod Project.
+- `init/init_millet.cpp` carries a BSD-3-Clause license header (The Linux Foundation / Pixel Experience Plus Project).
+- File headers reference the Pixel Experience Plus Project and the CyanogenMod Project.
 - Proprietary blobs listed in `common-proprietary-files.txt` are Samsung binaries; comments cite Galaxy S5 (G900F) and Galaxy S5 Mini (G800H) firmware builds as their source. They are not covered by this repository's license.
 - Device hardware: Samsung Galaxy Tab 4 family (milletwifi / SM-T330), Qualcomm MSM8226.
 
@@ -24,8 +24,8 @@
 ## حقوق النشر والإسناد
 
 - معظم الملفات مرخّصة بموجب رخصة Apache 2.0.
-- يحمل `init/init_millet.cpp` ترويسة ترخيص BSD-3-Clause (‏The Linux Foundation / crDroid Project).
-- تشير رؤوس الملفات إلى مشروعي crDroid وCyanogenMod.
+- يحمل `init/init_millet.cpp` ترويسة ترخيص BSD-3-Clause (‏The Linux Foundation / Pixel Experience Plus Project).
+- تشير رؤوس الملفات إلى مشروعي Pixel Experience Plus وCyanogenMod.
 - الملفات الثنائية المملوكة المدرجة في `common-proprietary-files.txt` ثنائيات Samsung؛ وتذكر التعليقات بناءات firmware من Galaxy S5 (‏G900F) وGalaxy S5 Mini (‏G800H) كمصدر لها. وهي غير مشمولة بترخيص هذا المستودع.
 - عتاد الجهاز: عائلة Samsung Galaxy Tab 4 (‏milletwifi / SM-T330) بمعالج Qualcomm MSM8226.
 
