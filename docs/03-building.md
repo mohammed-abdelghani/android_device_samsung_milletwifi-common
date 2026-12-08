@@ -7,7 +7,7 @@
 
 ## Prerequisites
 
-- A synced /e/OS (Android 11) source tree.
+- A synced /e/OS (Android 10) source tree.
 - This repository at `device/samsung/milletwifi-common`.
 - `device/samsung/msm8226-common` (declared in `aosp.dependencies`) and `android_kernel_samsung_milletwifi` at `kernel/`.
 - A per-device tree such as `android_device_samsung_milletwifi` at `device/samsung/milletwifi`.
@@ -43,7 +43,7 @@ Select `lineage_milletwifi-userdebug` (or `-user`/`-eng`) and build with the sta
 
 ```bash
 bash -n extract-files.sh setup-makefiles.sh   # script syntax (verified: passes)
-git diff main..v1-r                    # shows the two fstab-only commits
+git diff main..v1-q                    # shows the two fstab-only commits
 git diff --check                               # whitespace errors
 scripts/check-docs.sh                          # documentation consistency
 ```
@@ -103,7 +103,7 @@ cd device/samsung/milletwifi
 
 ```bash
 bash -n extract-files.sh setup-makefiles.sh   # سلامة السكربتات (تم التحقق: ينجح)
-git diff main..v1-r                    # يُظهر commitَي fstab فقط
+git diff main..v1-q                    # يُظهر commitَي fstab فقط
 git diff --check                               # أخطاء المسافات البيضاء
 scripts/check-docs.sh                          # اتساق الوثائق
 ```
