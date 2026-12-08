@@ -7,7 +7,7 @@
 
 ## Prerequisites
 
-- A synced Evolution X (Android 11) source tree.
+- A synced Evolution X (Android 10) source tree.
 - This repository at `device/samsung/milletwifi-common`.
 - `device/samsung/msm8226-common` (declared in the device manifest) and `android_kernel_samsung_milletwifi` at `kernel/`.
 - A per-device tree such as `android_device_samsung_milletwifi` at `device/samsung/milletwifi`.
@@ -43,7 +43,7 @@ Select `evolution_milletwifi-userdebug` (or `-user`/`-eng`) and build with the s
 
 ```bash
 bash -n extract-files.sh setup-makefiles.sh   # script syntax (verified: passes)
-git diff main..evox-11 -- rootdir/etc/fstab.qcom   # shows the fstab differences
+git diff main..evox-10 -- rootdir/etc/fstab.qcom   # shows the fstab differences
 git diff --check                               # whitespace errors
 scripts/check-docs.sh                          # documentation consistency
 ```
@@ -103,7 +103,7 @@ cd device/samsung/milletwifi
 
 ```bash
 bash -n extract-files.sh setup-makefiles.sh   # سلامة السكربتات (تم التحقق: ينجح)
-git diff main..evox-11 -- rootdir/etc/fstab.qcom   # يُظهر فروقات fstab
+git diff main..evox-10 -- rootdir/etc/fstab.qcom   # يُظهر فروقات fstab
 git diff --check                               # أخطاء المسافات البيضاء
 scripts/check-docs.sh                          # اتساق الوثائق
 ```

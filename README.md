@@ -15,11 +15,11 @@ Shared device configuration for Samsung Galaxy Tab 4 (millet) devices on Evoluti
 
 This repository is the common (shared) device tree for the Samsung Galaxy Tab 4 family, internally named `milletwifi-common`. It is consumed by per-device trees such as `android_device_samsung_milletwifi` and holds everything the devices share: board configuration (`BoardConfigCommon.mk`), product contents (`millet.mk`), audio and media configuration, keylayouts, recovery settings, SELinux additions, init hooks, library shims, system properties, the proprietary blob list, and the extraction scripts.
 
-It builds on `device/samsung/msm8226-common` (per the device manifest) and the milletwifi kernel repository. The branch tracks Evolution X (Android 11).
+It builds on `device/samsung/msm8226-common` (per the device manifest) and the milletwifi kernel repository. The branch tracks Evolution X (Android 10).
 
 ## Status and verification scope
 
-- Verified in this repository: file contents, `bash -n` script syntax, and the fstab differences between the `main` and `evox-11` branches.
+- Verified in this repository: file contents, `bash -n` script syntax, and the fstab differences between the `main` and `evox-10` branches.
 - Not verified: a full build (requires the synced Evolution X tree, the `msm8226-common` tree, the kernel tree, and extracted vendor blobs) and any on-device test. No hardware was attached.
 
 ## Features
@@ -101,7 +101,7 @@ Changes that affect all milletwifi devices belong here; device-specific changes 
 - Requires `android_device_samsung_msm8226-common`, which is not part of this workspace; builds fail without it.
 - Proprietary blobs must be extracted on a running device or from an expanded ROM; the blob list pins specific Samsung firmware versions.
 - The vendor security patch property is set to `2017-08-01`; current patch level is unverified.
-- The `evox-11` branch carries additional `fstab.qcom` changes that are not present on `main`.
+- The `evox-10` branch carries additional `fstab.qcom` changes that are not present on `main`.
 
 ## Safety and disclaimer
 
@@ -151,7 +151,7 @@ Evolution X and CyanogenMod projects per file headers; Samsung for device firmwa
 
 ## حالة المشروع ونطاق التحقق
 
-- تم التحقق في هذا المستودع: محتويات الملفات، وسلامة بناء السكربتات (`bash -n`)، وفروقات fstab بين فرعي `main` و`evox-11`.
+- تم التحقق في هذا المستودع: محتويات الملفات، وسلامة بناء السكربتات (`bash -n`)، وفروقات fstab بين فرعي `main` و`evox-10`.
 - لم يتم التحقق من: بناء كامل (يتطلب شجرة Evolution X متزامَنة وشجرة `msm8226-common` وشجرة النواة وملفات المورد المستخرجة)، وأي اختبار على جهاز. لم يُوصَل عتاد.
 
 ## المزايا
@@ -235,7 +235,7 @@ android_device_samsung_milletwifi-common/
 - يتطلب `android_device_samsung_msm8226-common` وهو غير موجود في مساحة العمل هذه؛ وتفشل عمليات البناء دونه.
 - يجب استخراج الملفات الثنائية المملوكة من جهاز يعمل أو ROM مفكوك؛ وقائمة blobs تثبّت إصدارات firmware محددة من Samsung.
 - خاصية تصحيح أمان المورد مضبوطة على `2017-08-01`؛ مستوى التصحيح الحالي غير متحقق منه.
-- يحمل فرع `evox-11` تغييرات إضافية على `fstab.qcom` غير موجودة في `main`.
+- يحمل فرع `evox-10` تغييرات إضافية على `fstab.qcom` غير موجودة في `main`.
 
 ## السلامة وإخلاء المسؤولية
 

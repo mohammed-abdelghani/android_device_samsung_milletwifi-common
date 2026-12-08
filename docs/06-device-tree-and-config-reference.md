@@ -68,7 +68,7 @@
 | `wifi.interface` | `wlan0` | Wi-Fi interface name. |
 | `dalvik.vm.heapsize` | `256m` | Dalvik heap cap tuned for 1.5 GB RAM. |
 
-## fstab.qcom (evox-11)
+## fstab.qcom (evox-10)
 
 | Partition | Mount | Flags of note |
 | --------- | ----- | ------------- |
@@ -168,7 +168,7 @@
 | `wifi.interface` | `wlan0` | اسم واجهة Wi-Fi. |
 | `dalvik.vm.heapsize` | `256m` | سقف heap لـ Dalvik مضبوط لـ 1.5 جيجابايت RAM. |
 
-## fstab.qcom (‏evox-11)
+## fstab.qcom (‏evox-10)
 
 | القسم | نقطة التركيب | أبرز الأعلام |
 | ----- | ------------ | ------------ |
