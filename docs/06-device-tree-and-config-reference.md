@@ -80,10 +80,10 @@
 | persist | `/persist` ext4 | `check` |
 | efs | `/efs` ext4 | `check` |
 | fota | `/misc` emmc | OTA misc |
-| boot, recovery | emmc | `defaults` |
+| boot, recovery | emmc | `recoveryonly` |
 | zram | swap | `zramsize=50%,max_comp_streams=4,swapprio=10,notrim` |
 
-`lineage-18.1` differs from this branch only in fstab: it adds `reservedsize=128M` on `/data`, removes `recoveryonly` from `/system`, and sets `recoveryonly` on boot/recovery.
+`main` differs only in fstab: it lacks `reservedsize=128M` on `/data`, `recoveryonly` on `/system`, and `recoveryonly` on boot/recovery.
 
 ## sepolicy additions
 
@@ -168,6 +168,7 @@
 | `wifi.interface` | `wlan0` | اسم واجهة Wi-Fi. |
 | `dalvik.vm.heapsize` | `256m` | سقف heap لـ Dalvik مضبوط لـ 1.5 جيجابايت RAM. |
 
+
 ## fstab.qcom (‏main)
 
 | القسم | نقطة التركيب | أبرز الأعلام |
@@ -180,10 +181,11 @@
 | persist | `/persist` ext4 | `check` |
 | efs | `/efs` ext4 | `check` |
 | fota | `/misc` emmc | ‏misc الخاص بـ OTA |
-| boot، recovery | emmc | `defaults` |
+| boot، recovery | emmc | `recoveryonly` |
 | zram | swap | `zramsize=50%,max_comp_streams=4,swapprio=10,notrim` |
 
-يختلف `lineage-18.1` عن هذا الفرع في fstab فقط: يضيف `reservedsize=128M` على `/data`، ويزيل `recoveryonly` من `/system`، ويضبط `recoveryonly` على boot/recovery.
+يختلف `main` في fstab فقط: ينقصه `reservedsize=128M` على `/data` و`recoveryonly` على `/system` وعلى boot/recovery.
+
 
 ## إضافات sepolicy
 
