@@ -9,7 +9,7 @@
 
 Report suspected security issues privately via a GitHub security advisory on this repository, or through the maintainer's GitHub profile. Do not open public issues for unpatched vulnerabilities.
 
-Include affected files/components, reproduction steps, and impact. This tree ships SELinux additions (`sepolicy/`) and a vendor init library; policy-weakening and property-injection issues are in scope. Kernel issues belong to the kernel repository; AOSP/ArrowOS 11 framework issues to upstream.
+Include affected files/components, reproduction steps, and impact. This tree ships SELinux additions (`sepolicy/`) and a vendor init library; policy-weakening and property-injection issues are in scope. Kernel issues belong to the kernel repository; AOSP/ArrowOS 10 framework issues to upstream.
 
 ## Scope notes
 
@@ -29,7 +29,7 @@ Include affected files/components, reproduction steps, and impact. This tree shi
 
 أبلغ عن الثغرات الأمنية المشتبه بها بشكل خاص عبر إشعار أمني (security advisory) على GitHub لهذا المستودع، أو عبر ملف المشرف على GitHub. لا تفتح مشاكل عامة للثغرات غير المُصلَحة.
 
-أرفق الملفات/المكونات المتأثرة وخطوات إعادة الإنتاج والأثر. تضم هذه الشجرة إضافات SELinux (`sepolicy/`) ومكتبة init للبائع؛ ومشاكل إضعاف السياسة وحقن الخصائص مشمولة. مشاكل النواة تتبع مستودع النواة؛ ومشاكل إطار AOSP/ArrowOS 11 للمنبع.
+أرفق الملفات/المكونات المتأثرة وخطوات إعادة الإنتاج والأثر. تضم هذه الشجرة إضافات SELinux (`sepolicy/`) ومكتبة init للبائع؛ ومشاكل إضعاف السياسة وحقن الخصائص مشمولة. مشاكل النواة تتبع مستودع النواة؛ ومشاكل إطار AOSP/ArrowOS 10 للمنبع.
 
 ## ملاحظات النطاق
 

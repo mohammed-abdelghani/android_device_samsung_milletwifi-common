@@ -7,7 +7,7 @@
 
 ## Prerequisites
 
-- A synced ArrowOS 11 (Android 11) source tree.
+- A synced ArrowOS 10 (Android 10) source tree.
 - This repository at `device/samsung/milletwifi-common`.
 - `device/samsung/msm8226-common` (declared in the device manifest) and `android_kernel_samsung_milletwifi` at `kernel/`.
 - A per-device tree such as `android_device_samsung_milletwifi` at `device/samsung/milletwifi`.
@@ -29,11 +29,11 @@ cd device/samsung/milletwifi
 ./setup-makefiles.sh                # regenerates vendor makefiles only
 ```
 
-This tree's scripts then run `extract`/`write_makefiles` over `common-proprietary-files.txt` and chain into `vendor/samsung/msm8226-common/` scripts. Outside a synced ArrowOS 11 tree they fail with `Unable to find helper script` — verified in this repository's sibling device tree.
+This tree's scripts then run `extract`/`write_makefiles` over `common-proprietary-files.txt` and chain into `vendor/samsung/msm8226-common/` scripts. Outside a synced ArrowOS 10 tree they fail with `Unable to find helper script` — verified in this repository's sibling device tree.
 
 ## Blob list format
 
-`common-proprietary-files.txt` uses the ArrowOS 11 `extract-utils` format: destination path, optional `:vendor/...` source remap, and optional `|<sha1>` pin. Many entries note the Samsung firmware they were taken from (e.g., Galaxy S5 / S5 Mini builds) in comments.
+`common-proprietary-files.txt` uses the ArrowOS 10 `extract-utils` format: destination path, optional `:vendor/...` source remap, and optional `|<sha1>` pin. Many entries note the Samsung firmware they were taken from (e.g., Galaxy S5 / S5 Mini builds) in comments.
 
 ## Building the image
 
@@ -43,7 +43,7 @@ Select `arrow_milletwifi-userdebug` (or `-user`/`-eng`) and build with the stand
 
 ```bash
 bash -n extract-files.sh setup-makefiles.sh   # script syntax (verified: passes)
-git diff main..arrowos-11 -- rootdir/etc/fstab.qcom   # shows the fstab differences
+git diff main..arrowos-10 -- rootdir/etc/fstab.qcom   # shows the fstab differences
 git diff --check                               # whitespace errors
 scripts/check-docs.sh                          # documentation consistency
 ```
@@ -53,7 +53,7 @@ scripts/check-docs.sh                          # documentation consistency
 | Symptom | Cause | Action |
 | ------- | ----- | ------ |
 | `error: This is a script in a common tree` | Script run directly instead of via the device tree | Run `./extract-files.sh` from `device/samsung/milletwifi` |
-| `Unable to find helper script` | Missing ArrowOS 11 `tools/extract-utils` | Run inside a synced source tree |
+| `Unable to find helper script` | Missing ArrowOS 10 `tools/extract-utils` | Run inside a synced source tree |
 | Build errors about `msm8226-common` | Missing sibling dependency | Sync `android_device_samsung_msm8226-common` per the device manifest |
 | Wrong partition layout at boot | fstab/`BOARD_*PARTITION_SIZE` mismatch with device firmware | Compare `rootdir/etc/fstab.qcom` and `BoardConfigCommon.mk` against the target SKU |
 
@@ -67,7 +67,7 @@ scripts/check-docs.sh                          # documentation consistency
 
 ## المتطلبات المسبقة
 
-- شجرة مصدر ArrowOS 11 (أندرويد 11) متزامَنة.
+- شجرة مصدر ArrowOS 10 (أندرويد 11) متزامَنة.
 - هذا المستودع في المسار `device/samsung/milletwifi-common`.
 - `device/samsung/msm8226-common` (مُعلَن في the device manifest) و`android_kernel_samsung_milletwifi` في المسار `kernel/`.
 - شجرة جهاز فردية مثل `android_device_samsung_milletwifi` في المسار `device/samsung/milletwifi`.
@@ -89,11 +89,11 @@ cd device/samsung/milletwifi
 ./setup-makefiles.sh                # يعيد توليد ملفات makefiles للمورد فقط
 ```
 
-تشغّل سكربتات هذه الشجرة عندها `extract`/`write_makefiles` على `common-proprietary-files.txt` وتتصل بسكربتات `vendor/samsung/msm8226-common/`. وخارج شجرة ArrowOS 11 متزامَنة تفشل بالرسالة `Unable to find helper script` — وقد تم التحقق من ذلك في شجرة الجهاز المرافقة.
+تشغّل سكربتات هذه الشجرة عندها `extract`/`write_makefiles` على `common-proprietary-files.txt` وتتصل بسكربتات `vendor/samsung/msm8226-common/`. وخارج شجرة ArrowOS 10 متزامَنة تفشل بالرسالة `Unable to find helper script` — وقد تم التحقق من ذلك في شجرة الجهاز المرافقة.
 
 ## صيغة قائمة blobs
 
-يستخدم `common-proprietary-files.txt` صيغة `extract-utils` الخاصة بـ ArrowOS 11: مسار الوجهة، وإعادة توجيه مصدر اختيارية `:vendor/...`، وتثبيت `|<sha1>` اختياري. وتذكر عدة مدخلات في التعليقات إصدار firmware من Samsung الذي أُخذت منه (مثل بناءات Galaxy S5 / S5 Mini).
+يستخدم `common-proprietary-files.txt` صيغة `extract-utils` الخاصة بـ ArrowOS 10: مسار الوجهة، وإعادة توجيه مصدر اختيارية `:vendor/...`، وتثبيت `|<sha1>` اختياري. وتذكر عدة مدخلات في التعليقات إصدار firmware من Samsung الذي أُخذت منه (مثل بناءات Galaxy S5 / S5 Mini).
 
 ## بناء الصورة
 
@@ -103,7 +103,7 @@ cd device/samsung/milletwifi
 
 ```bash
 bash -n extract-files.sh setup-makefiles.sh   # سلامة السكربتات (تم التحقق: ينجح)
-git diff main..arrowos-11 -- rootdir/etc/fstab.qcom   # يُظهر فروقات fstab
+git diff main..arrowos-10 -- rootdir/etc/fstab.qcom   # يُظهر فروقات fstab
 git diff --check                               # أخطاء المسافات البيضاء
 scripts/check-docs.sh                          # اتساق الوثائق
 ```
@@ -113,7 +113,7 @@ scripts/check-docs.sh                          # اتساق الوثائق
 | العَرَض | السبب | الإجراء |
 | ------ | ----- | ------- |
 | `error: This is a script in a common tree` | تشغيل السكربت مباشرة بدلًا من شجرة الجهاز | شغّل `./extract-files.sh` من `device/samsung/milletwifi` |
-| `Unable to find helper script` | غياب `tools/extract-utils` الخاص بـ ArrowOS 11 | شغّل داخل شجرة مصدر متزامَنة |
+| `Unable to find helper script` | غياب `tools/extract-utils` الخاص بـ ArrowOS 10 | شغّل داخل شجرة مصدر متزامَنة |
 | أخطاء بناء تتعلق بـ `msm8226-common` | غياب التبعية الشقيقة | زامن `android_device_samsung_msm8226-common` وفق the device manifest |
 | تخطيط أقسام خاطئ عند الإقلاع | عدم تطابق fstab/`BOARD_*PARTITION_SIZE` مع firmware الجهاز | قارن `rootdir/etc/fstab.qcom` و`BoardConfigCommon.mk` مع SKU المستهدف |
 

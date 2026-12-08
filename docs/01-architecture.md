@@ -7,7 +7,7 @@
 
 ## Purpose
 
-This document describes how the files in this common tree participate in a ArrowOS 11 build for the milletwifi device family. Per-device trees inherit from it; it in turn inherits from `device/samsung/msm8226-common` (see the device manifest).
+This document describes how the files in this common tree participate in a ArrowOS 10 build for the milletwifi device family. Per-device trees inherit from it; it in turn inherits from `device/samsung/msm8226-common` (see the device manifest).
 
 ## Components
 
@@ -31,7 +31,7 @@ This document describes how the files in this common tree participate in a Arrow
 | `libshims/` | `libshim_binder` and `libshim_sr130pc20` (camera shim for `libmmcamera_sr130pc20.so`); binder shim also mapped for `libperipheral_client.so` via `TARGET_LD_SHIM_LIBS`. |
 | `include/` | C headers: `device_perms.h`, `samsung_lights.h`, `telephony/ril.h`. |
 | `sepolicy/` | `BOARD_VENDOR_SEPOLICY_DIRS` addition; `kernel.te` allows the kernel domain to write the `audio_device` char device (Samsung firmware upload via `/dev/ttyHS3` for the ES705 codec); `tee.te`/`file.te` define `vfsspi_data_file`; `file_contexts` labels `/firmware-modem` and `/tombstones` as `firmware_file`. |
-| `overlay/`, `overlay-lineage/` | Resource overlays for framework, SettingsProvider, Tethering, Wi-Fi service, Settings, Snap, and lineage-sdk config (ArrowOS 11 fork). |
+| `overlay/`, `overlay-lineage/` | Resource overlays for framework, SettingsProvider, Tethering, Wi-Fi service, Settings, Snap, and lineage-sdk config (ArrowOS 10 fork). |
 | `common-proprietary-files.txt` | Blob list (about 175 entries) consumed by `extract-files.sh`/`setup-makefiles.sh`; entries may pin SHA-1 hashes. |
 | `extract-files.sh`, `setup-makefiles.sh` | Extraction and makefile generation; require `DEVICE_COMMON`/`DEVICE`/`VENDOR` from the calling device tree, source `tools/extract-utils/extract_utils.sh`, and chain into `msm8226-common` scripts. |
 
@@ -62,7 +62,7 @@ device/samsung/msm8226-common             (external dependency)
 
 ## الغرض
 
-تصف هذه الوثيقة كيفية مشاركة ملفات هذه الشجرة المشتركة في بناء ArrowOS 11 لعائلة أجهزة milletwifi. أشجار الأجهزة الفردية ترث منها؛ وهي بدورها ترث من `device/samsung/msm8226-common` (راجع the device manifest).
+تصف هذه الوثيقة كيفية مشاركة ملفات هذه الشجرة المشتركة في بناء ArrowOS 10 لعائلة أجهزة milletwifi. أشجار الأجهزة الفردية ترث منها؛ وهي بدورها ترث من `device/samsung/msm8226-common` (راجع the device manifest).
 
 ## المكوّنات
 
@@ -86,7 +86,7 @@ device/samsung/msm8226-common             (external dependency)
 | `libshims/` | `libshim_binder` و`libshim_sr130pc20` (‏تجسير كاميرا لـ `libmmcamera_sr130pc20.so`)؛ ويُربط تجسير binder أيضًا لـ `libperipheral_client.so` عبر `TARGET_LD_SHIM_LIBS`. |
 | `include/` | ترويسات C: `device_perms.h` و`samsung_lights.h` و`telephony/ril.h`. |
 | `sepolicy/` | إضافة `BOARD_VENDOR_SEPOLICY_DIRS`؛ يسمح `kernel.te` لنطاق النواة بالكتابة على جهاز `audio_device` الطرفي (‏رفع firmware من Samsung عبر `/dev/ttyHS3` لمرمّز ES705)؛ ويعرّف `tee.te`/`file.te` النوع `vfsspi_data_file`؛ ويضع `file_contexts` تسميات على `/firmware-modem` و`/tombstones` كـ `firmware_file`. |
-| `overlay/`، `overlay-lineage/` | تراكبات موارد لـ framework وSettingsProvider وTethering وخدمة Wi-Fi وSettings وSnap وتهيئة lineage-sdk (‏فرع ArrowOS 11). |
+| `overlay/`، `overlay-lineage/` | تراكبات موارد لـ framework وSettingsProvider وTethering وخدمة Wi-Fi وSettings وSnap وتهيئة lineage-sdk (‏فرع ArrowOS 10). |
 | `common-proprietary-files.txt` | قائمة blobs (‏نحو 175 مدخلًا) يستهلكها `extract-files.sh`/`setup-makefiles.sh`؛ وقد تثبّت بعض المدخلات بصمات SHA-1. |
 | `extract-files.sh`، `setup-makefiles.sh` | الاستخراج وتوليد ملفات makefiles؛ تتطلب `DEVICE_COMMON`/`DEVICE`/`VENDOR` من شجرة الجهاز المستدعية، وتستدعي `tools/extract-utils/extract_utils.sh`، وتتصل بسكربتات `msm8226-common`. |
 
