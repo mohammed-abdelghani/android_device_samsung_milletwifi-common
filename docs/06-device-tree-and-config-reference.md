@@ -49,7 +49,7 @@
 
 ## millet.mk
 
-- Overlays: `overlay/` and `overlay-lineage/`.
+- Overlays: `overlay/`.
 - Screen: `TARGET_SCREEN_HEIGHT=1280`, `TARGET_SCREEN_WIDTH=800`; `PRODUCT_CHARACTERISTICS := tablet`; `PRODUCT_AAPT_CONFIG := normal`; `PRODUCT_AAPT_PREF_CONFIG := tvdpi`.
 - Packages added: `FlipFlap`, `libsuspend`, `android.hardware.light@2.0-service.samsung`, `libsecnativefeature`, `libshim_binder`, `libshim_sr130pc20`, `fstab.qcom`, `init.target.rc`.
 - Copy files: audio XMLs (vendor `etc/`), keylayouts (vendor `usr/keylayout/`), media profiles/codecs (vendor `etc/`), sensor `_hals.conf` (vendor `etc/sensors/`), permissions XMLs (vendor `etc/permissions/`), `fstab.qcom` (ramdisk), plus AOSP audio policy defaults.
@@ -64,7 +64,7 @@
 | `debug.hwui.use_buffer_age` | `true` | Enables buffer-age rendering path. |
 | `ro.bluetooth.sap`, `ro.bluetooth.dun` | `false` | Disables Bluetooth SAP and DUN profiles. |
 | `ro.qc.sdk.gestures.camera`, `ro.qc.sdk.camera.facialproc`, `ro.qc.sdk.sensors.gestures` | `false` | Disables sensor gesture features. |
-| `ro.lineage.build.vendor_security_patch` | `2017-08-01` | Vendor security patch level string reported to the system. |
+| `ro.build.vendor.security_patch` | `2017-08-01` | Vendor security patch level string reported to the system. |
 | `wifi.interface` | `wlan0` | Wi-Fi interface name. |
 | `dalvik.vm.heapsize` | `256m` | Dalvik heap cap tuned for 1.5 GB RAM. |
 
@@ -94,7 +94,7 @@
 
 ## HIDL manifests
 
-- `manifest.xml`: `android.hardware.light@2.0` (`ILight/default`, hwbinder) and `vendor.lineage.livedisplay@2.0` (`IDisplayColorCalibration/default`, `IReadingEnhancement/default`, hwbinder).
+- `manifest.xml`: `android.hardware.light@2.0` (`ILight/default`, hwbinder) only; the `vendor.lineage.livedisplay` entry exists on the `lineage-18.1` branch but not here.
 - `radio/single/manifest.xml`: `android.hardware.radio@1.1` (`IRadio/slot1`, `ISap/slot1`) and `android.hardware.radio.deprecated@1.0` (`IOemHook/slot1`).
 
 ---
@@ -149,7 +149,7 @@
 
 ## ملف millet.mk
 
-- التراكبات: `overlay/` و`overlay-lineage/`.
+- التراكبات: `overlay/`.
 - الشاشة: `TARGET_SCREEN_HEIGHT=1280` و`TARGET_SCREEN_WIDTH=800`؛ و`PRODUCT_CHARACTERISTICS := tablet`؛ و`PRODUCT_AAPT_CONFIG := normal`؛ و`PRODUCT_AAPT_PREF_CONFIG := tvdpi`.
 - الحزم المضافة: `FlipFlap` و`libsuspend` و`android.hardware.light@2.0-service.samsung` و`libsecnativefeature` و`libshim_binder` و`libshim_sr130pc20` و`fstab.qcom` و`init.target.rc`.
 - ملفات النسخ: XML الصوت (‏`etc/` في المورد)، وتخطيطات المفاتيح (`usr/keylayout/`)، وملفات الوسائط/المرمّزات (`etc/`)، و`_hals.conf` للحساسات (`etc/sensors/`)، وXML الأذونات (`etc/permissions/`)، و`fstab.qcom` (‏ramdisk)، بالإضافة إلى افتراضيات سياسة صوت AOSP.
@@ -164,7 +164,7 @@
 | `debug.hwui.use_buffer_age` | `true` | يفعّل مسار عرض buffer-age. |
 | `ro.bluetooth.sap`، `ro.bluetooth.dun` | `false` | يعطّل ملفي SAP وDUN للبلوتوث. |
 | `ro.qc.sdk.gestures.camera`، `ro.qc.sdk.camera.facialproc`، `ro.qc.sdk.sensors.gestures` | `false` | يعطّل ميزات إيماءات الحساسات. |
-| `ro.lineage.build.vendor_security_patch` | `2017-08-01` | سلسلة مستوى تصحيح أمان المورد المُبلَّغة للنظام. |
+| `ro.build.vendor.security_patch` | `2017-08-01` | سلسلة مستوى تصحيح أمان المورد المُبلَّغة للنظام. |
 | `wifi.interface` | `wlan0` | اسم واجهة Wi-Fi. |
 | `dalvik.vm.heapsize` | `256m` | سقف heap لـ Dalvik مضبوط لـ 1.5 جيجابايت RAM. |
 
@@ -196,7 +196,7 @@
 
 ## بيانات HIDL
 
-- `manifest.xml`: `android.hardware.light@2.0` (`ILight/default`، hwbinder) و`vendor.lineage.livedisplay@2.0` (`IDisplayColorCalibration/default`، `IReadingEnhancement/default`، hwbinder).
+- `manifest.xml`: `android.hardware.light@2.0` (`ILight/default`، hwbinder) فقط؛ وإدخال `vendor.lineage.livedisplay` موجود في فرع `lineage-18.1` وليس هنا.
 - `radio/single/manifest.xml`: `android.hardware.radio@1.1` (`IRadio/slot1`، `ISap/slot1`) و`android.hardware.radio.deprecated@1.0` (`IOemHook/slot1`).
 
 </div>

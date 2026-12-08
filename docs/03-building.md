@@ -7,9 +7,9 @@
 
 ## Prerequisites
 
-- A synced LineageOS 18.1 (Android 11) source tree.
+- A synced Android 11 source tree.
 - This repository at `device/samsung/milletwifi-common`.
-- `device/samsung/msm8226-common` (declared in `lineage.dependencies`) and `android_kernel_samsung_milletwifi` at `kernel/`.
+- `device/samsung/msm8226-common` (declared in the manifest repository) and `android_kernel_samsung_milletwifi` at `kernel/`.
 - A per-device tree such as `android_device_samsung_milletwifi` at `device/samsung/milletwifi`.
 - `adb` access to a running device or an expanded stock ROM for blob extraction.
 
@@ -29,21 +29,21 @@ cd device/samsung/milletwifi
 ./setup-makefiles.sh                # regenerates vendor makefiles only
 ```
 
-This tree's scripts then run `extract`/`write_makefiles` over `common-proprietary-files.txt` and chain into `vendor/samsung/msm8226-common/` scripts. Outside a synced LineageOS tree they fail with `Unable to find helper script` — verified in this repository's sibling device tree.
+This tree's scripts then run `extract`/`write_makefiles` over `common-proprietary-files.txt` and chain into `vendor/samsung/msm8226-common/` scripts. Outside a synced Android tree they fail with `Unable to find helper script` — verified in this repository's sibling device tree.
 
 ## Blob list format
 
-`common-proprietary-files.txt` uses the LineageOS `extract-utils` format: destination path, optional `:vendor/...` source remap, and optional `|<sha1>` pin. Many entries note the Samsung firmware they were taken from (e.g., Galaxy S5 / S5 Mini builds) in comments.
+`common-proprietary-files.txt` uses the Android `extract-utils` format: destination path, optional `:vendor/...` source remap, and optional `|<sha1>` pin. Many entries note the Samsung firmware they were taken from (e.g., Galaxy S5 / S5 Mini builds) in comments.
 
 ## Building the image
 
-Select `lineage_milletwifi-userdebug` (or `-user`/`-eng`) and build with the standard Android flow (`lunch`/`breakfast`, then `m`); see the [Android source build documentation](https://source.android.com/docs/setup/build/building). A full build was not executed for this documentation because it requires the complete tree set and extracted blobs.
+Select `milletwifi-userdebug` (or `-user`/`-eng`) and build with the standard Android flow (`lunch`/`breakfast`, then `m`); see the [Android source build documentation](https://source.android.com/docs/setup/build/building). A full build was not executed for this documentation because it requires the complete tree set and extracted blobs.
 
 ## Verifying this repository alone
 
 ```bash
 bash -n extract-files.sh setup-makefiles.sh   # script syntax (verified: passes)
-git diff main..lineage-18.1                    # shows the two fstab-only commits
+git diff main..lineage-18.1 -- rootdir/etc/fstab.qcom   # shows the fstab differences
 git diff --check                               # whitespace errors
 scripts/check-docs.sh                          # documentation consistency
 ```
@@ -53,8 +53,8 @@ scripts/check-docs.sh                          # documentation consistency
 | Symptom | Cause | Action |
 | ------- | ----- | ------ |
 | `error: This is a script in a common tree` | Script run directly instead of via the device tree | Run `./extract-files.sh` from `device/samsung/milletwifi` |
-| `Unable to find helper script` | Missing LineageOS `tools/extract-utils` | Run inside a synced source tree |
-| Build errors about `msm8226-common` | Missing sibling dependency | Sync `android_device_samsung_msm8226-common` per `lineage.dependencies` |
+| `Unable to find helper script` | Missing Android `tools/extract-utils` | Run inside a synced source tree |
+| Build errors about `msm8226-common` | Missing sibling dependency | Sync `android_device_samsung_msm8226-common` per the manifest repository |
 | Wrong partition layout at boot | fstab/`BOARD_*PARTITION_SIZE` mismatch with device firmware | Compare `rootdir/etc/fstab.qcom` and `BoardConfigCommon.mk` against the target SKU |
 
 ---
@@ -67,9 +67,9 @@ scripts/check-docs.sh                          # documentation consistency
 
 ## المتطلبات المسبقة
 
-- شجرة مصدر LineageOS 18.1 (أندرويد 11) متزامَنة.
+- شجرة مصدر أندرويد 11 (أندرويد 11) متزامَنة.
 - هذا المستودع في المسار `device/samsung/milletwifi-common`.
-- `device/samsung/msm8226-common` (مُعلَن في `lineage.dependencies`) و`android_kernel_samsung_milletwifi` في المسار `kernel/`.
+- `device/samsung/msm8226-common` (مُعلَن في بيان الجهاز) و`android_kernel_samsung_milletwifi` في المسار `kernel/`.
 - شجرة جهاز فردية مثل `android_device_samsung_milletwifi` في المسار `device/samsung/milletwifi`.
 - وصول `adb` إلى جهاز يعمل أو ROM مصنع مفكوك لاستخراج blobs.
 
@@ -89,21 +89,21 @@ cd device/samsung/milletwifi
 ./setup-makefiles.sh                # يعيد توليد ملفات makefiles للمورد فقط
 ```
 
-تشغّل سكربتات هذه الشجرة عندها `extract`/`write_makefiles` على `common-proprietary-files.txt` وتتصل بسكربتات `vendor/samsung/msm8226-common/`. وخارج شجرة LineageOS متزامَنة تفشل بالرسالة `Unable to find helper script` — وقد تم التحقق من ذلك في شجرة الجهاز المرافقة.
+تشغّل سكربتات هذه الشجرة عندها `extract`/`write_makefiles` على `common-proprietary-files.txt` وتتصل بسكربتات `vendor/samsung/msm8226-common/`. وخارج شجرة أندرويد متزامَنة تفشل بالرسالة `Unable to find helper script` — وقد تم التحقق من ذلك في شجرة الجهاز المرافقة.
 
 ## صيغة قائمة blobs
 
-يستخدم `common-proprietary-files.txt` صيغة `extract-utils` الخاصة بـ LineageOS: مسار الوجهة، وإعادة توجيه مصدر اختيارية `:vendor/...`، وتثبيت `|<sha1>` اختياري. وتذكر عدة مدخلات في التعليقات إصدار firmware من Samsung الذي أُخذت منه (مثل بناءات Galaxy S5 / S5 Mini).
+يستخدم `common-proprietary-files.txt` صيغة `extract-utils` الخاصة بـ Android: مسار الوجهة، وإعادة توجيه مصدر اختيارية `:vendor/...`، وتثبيت `|<sha1>` اختياري. وتذكر عدة مدخلات في التعليقات إصدار firmware من Samsung الذي أُخذت منه (مثل بناءات Galaxy S5 / S5 Mini).
 
 ## بناء الصورة
 
-اختر `lineage_milletwifi-userdebug` (أو `-user`/`-eng`) وابنِ بالتدفق القياسي لأندرويد (`lunch`/`breakfast` ثم `m`)؛ راجع [وثائق بناء مصدر أندرويد](https://source.android.com/docs/setup/build/building). لم يُنفَّذ بناء كامل لأجل هذه الوثائق لأنه يتطلب مجموعة الأشجار كاملة وملفات blobs المستخرجة.
+اختر `milletwifi-userdebug` (أو `-user`/`-eng`) وابنِ بالتدفق القياسي لأندرويد (`lunch`/`breakfast` ثم `m`)؛ راجع [وثائق بناء مصدر أندرويد](https://source.android.com/docs/setup/build/building). لم يُنفَّذ بناء كامل لأجل هذه الوثائق لأنه يتطلب مجموعة الأشجار كاملة وملفات blobs المستخرجة.
 
 ## التحقق من هذا المستودع منفردًا
 
 ```bash
 bash -n extract-files.sh setup-makefiles.sh   # سلامة السكربتات (تم التحقق: ينجح)
-git diff main..lineage-18.1                    # يُظهر commitَي fstab فقط
+git diff main..lineage-18.1 -- rootdir/etc/fstab.qcom   # يُظهر فروقات fstab
 git diff --check                               # أخطاء المسافات البيضاء
 scripts/check-docs.sh                          # اتساق الوثائق
 ```
@@ -113,8 +113,8 @@ scripts/check-docs.sh                          # اتساق الوثائق
 | العَرَض | السبب | الإجراء |
 | ------ | ----- | ------- |
 | `error: This is a script in a common tree` | تشغيل السكربت مباشرة بدلًا من شجرة الجهاز | شغّل `./extract-files.sh` من `device/samsung/milletwifi` |
-| `Unable to find helper script` | غياب `tools/extract-utils` الخاص بـ LineageOS | شغّل داخل شجرة مصدر متزامَنة |
-| أخطاء بناء تتعلق بـ `msm8226-common` | غياب التبعية الشقيقة | زامن `android_device_samsung_msm8226-common` وفق `lineage.dependencies` |
+| `Unable to find helper script` | غياب `tools/extract-utils` الخاص بـ Android | شغّل داخل شجرة مصدر متزامَنة |
+| أخطاء بناء تتعلق بـ `msm8226-common` | غياب التبعية الشقيقة | زامن `android_device_samsung_msm8226-common` وفق بيان الجهاز |
 | تخطيط أقسام خاطئ عند الإقلاع | عدم تطابق fstab/`BOARD_*PARTITION_SIZE` مع firmware الجهاز | قارن `rootdir/etc/fstab.qcom` و`BoardConfigCommon.mk` مع SKU المستهدف |
 
 </div>

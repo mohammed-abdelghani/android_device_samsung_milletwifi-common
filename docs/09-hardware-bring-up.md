@@ -66,7 +66,7 @@ Boot to recovery (`adb reboot recovery`) and confirm the swipe-based UI appears 
 
 - مُحمِّل إقلاع مفتوح على جهاز `milletwifi`.
 - مجموعة صور قابلة للإقلاع مبنية من الشجرة الكاملة (شجرة `milletwifi` + هذه الشجرة المشتركة + `msm8226-common` + النواة + ملفات المورد).
-- `adb`/`fastboot` من Android SDK platform-tools.
+- `adb`/`fastboot` من أندرويد SDK platform-tools.
 
 ## التحقق من أول إقلاع (غير منفَّذ)
 
