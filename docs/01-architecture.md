@@ -7,7 +7,7 @@
 
 ## Purpose
 
-This document describes how the files in this common tree participate in a LineageOS 18.1 build for the milletwifi device family. Per-device trees inherit from it; it in turn inherits from `device/samsung/msm8226-common` (see `lineage.dependencies`).
+This document describes how the files in this common tree participate in a /e/OS build for the milletwifi device family. Per-device trees inherit from it; it in turn inherits from `device/samsung/msm8226-common` (see `aosp.dependencies`).
 
 ## Components
 
@@ -31,7 +31,7 @@ This document describes how the files in this common tree participate in a Linea
 | `libshims/` | `libshim_binder` and `libshim_sr130pc20` (camera shim for `libmmcamera_sr130pc20.so`); binder shim also mapped for `libperipheral_client.so` via `TARGET_LD_SHIM_LIBS`. |
 | `include/` | C headers: `device_perms.h`, `samsung_lights.h`, `telephony/ril.h`. |
 | `sepolicy/` | `BOARD_VENDOR_SEPOLICY_DIRS` addition; `kernel.te` allows the kernel domain to write the `audio_device` char device (Samsung firmware upload via `/dev/ttyHS3` for the ES705 codec); `tee.te`/`file.te` define `vfsspi_data_file`; `file_contexts` labels `/firmware-modem` and `/tombstones` as `firmware_file`. |
-| `overlay/`, `overlay-lineage/` | Resource overlays for framework, SettingsProvider, Tethering, Wi-Fi service, Settings, Snap, and LineageOS SDK config. |
+| `overlay/`, `overlay-lineage/` | Resource overlays for framework, SettingsProvider, Tethering, Wi-Fi service, Settings, Snap, and /e/OS SDK config. |
 | `common-proprietary-files.txt` | Blob list (about 175 entries) consumed by `extract-files.sh`/`setup-makefiles.sh`; entries may pin SHA-1 hashes. |
 | `extract-files.sh`, `setup-makefiles.sh` | Extraction and makefile generation; require `DEVICE_COMMON`/`DEVICE`/`VENDOR` from the calling device tree, source `tools/extract-utils/extract_utils.sh`, and chain into `msm8226-common` scripts. |
 
@@ -50,7 +50,7 @@ device/samsung/msm8226-common             (external dependency)
 ## Boundaries
 
 - No kernel source, no DTS files, and no binary blobs are stored here; blobs are produced under `vendor/samsung/` by the scripts.
-- `msm8226-common` is an external repository required by `lineage.dependencies` and the script chaining.
+- `msm8226-common` is an external repository required by `aosp.dependencies` and the script chaining.
 
 ---
 
@@ -62,7 +62,7 @@ device/samsung/msm8226-common             (external dependency)
 
 ## الغرض
 
-تصف هذه الوثيقة كيفية مشاركة ملفات هذه الشجرة المشتركة في بناء LineageOS 18.1 لعائلة أجهزة milletwifi. أشجار الأجهزة الفردية ترث منها؛ وهي بدورها ترث من `device/samsung/msm8226-common` (راجع `lineage.dependencies`).
+تصف هذه الوثيقة كيفية مشاركة ملفات هذه الشجرة المشتركة في بناء /e/OS لعائلة أجهزة milletwifi. أشجار الأجهزة الفردية ترث منها؛ وهي بدورها ترث من `device/samsung/msm8226-common` (راجع `aosp.dependencies`).
 
 ## المكوّنات
 
@@ -86,7 +86,7 @@ device/samsung/msm8226-common             (external dependency)
 | `libshims/` | `libshim_binder` و`libshim_sr130pc20` (‏تجسير كاميرا لـ `libmmcamera_sr130pc20.so`)؛ ويُربط تجسير binder أيضًا لـ `libperipheral_client.so` عبر `TARGET_LD_SHIM_LIBS`. |
 | `include/` | ترويسات C: `device_perms.h` و`samsung_lights.h` و`telephony/ril.h`. |
 | `sepolicy/` | إضافة `BOARD_VENDOR_SEPOLICY_DIRS`؛ يسمح `kernel.te` لنطاق النواة بالكتابة على جهاز `audio_device` الطرفي (‏رفع firmware من Samsung عبر `/dev/ttyHS3` لمرمّز ES705)؛ ويعرّف `tee.te`/`file.te` النوع `vfsspi_data_file`؛ ويضع `file_contexts` تسميات على `/firmware-modem` و`/tombstones` كـ `firmware_file`. |
-| `overlay/`، `overlay-lineage/` | تراكبات موارد لـ framework وSettingsProvider وTethering وخدمة Wi-Fi وSettings وSnap وتهيئة LineageOS SDK. |
+| `overlay/`، `overlay-lineage/` | تراكبات موارد لـ framework وSettingsProvider وTethering وخدمة Wi-Fi وSettings وSnap وتهيئة /e/OS SDK. |
 | `common-proprietary-files.txt` | قائمة blobs (‏نحو 175 مدخلًا) يستهلكها `extract-files.sh`/`setup-makefiles.sh`؛ وقد تثبّت بعض المدخلات بصمات SHA-1. |
 | `extract-files.sh`، `setup-makefiles.sh` | الاستخراج وتوليد ملفات makefiles؛ تتطلب `DEVICE_COMMON`/`DEVICE`/`VENDOR` من شجرة الجهاز المستدعية، وتستدعي `tools/extract-utils/extract_utils.sh`، وتتصل بسكربتات `msm8226-common`. |
 
@@ -105,6 +105,6 @@ device/samsung/msm8226-common             (تبعية خارجية)
 ## الحدود
 
 - لا توجد شيفرة نواة ولا ملفات DTS ولا ملفات ثنائية مخزّنة هنا؛ تُنتَج الـ blobs تحت `vendor/samsung/` عبر السكربتات.
-- `msm8226-common` مستودع خارجي تتطلبه `lineage.dependencies` وتسلسل السكربتات.
+- `msm8226-common` مستودع خارجي تتطلبه `aosp.dependencies` وتسلسل السكربتات.
 
 </div>

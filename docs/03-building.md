@@ -7,9 +7,9 @@
 
 ## Prerequisites
 
-- A synced LineageOS 18.1 (Android 11) source tree.
+- A synced /e/OS (Android 11) source tree.
 - This repository at `device/samsung/milletwifi-common`.
-- `device/samsung/msm8226-common` (declared in `lineage.dependencies`) and `android_kernel_samsung_milletwifi` at `kernel/`.
+- `device/samsung/msm8226-common` (declared in `aosp.dependencies`) and `android_kernel_samsung_milletwifi` at `kernel/`.
 - A per-device tree such as `android_device_samsung_milletwifi` at `device/samsung/milletwifi`.
 - `adb` access to a running device or an expanded stock ROM for blob extraction.
 
@@ -29,11 +29,11 @@ cd device/samsung/milletwifi
 ./setup-makefiles.sh                # regenerates vendor makefiles only
 ```
 
-This tree's scripts then run `extract`/`write_makefiles` over `common-proprietary-files.txt` and chain into `vendor/samsung/msm8226-common/` scripts. Outside a synced LineageOS tree they fail with `Unable to find helper script` — verified in this repository's sibling device tree.
+This tree's scripts then run `extract`/`write_makefiles` over `common-proprietary-files.txt` and chain into `vendor/samsung/msm8226-common/` scripts. Outside a synced /e/OS tree they fail with `Unable to find helper script` — verified in this repository's sibling device tree.
 
 ## Blob list format
 
-`common-proprietary-files.txt` uses the LineageOS `extract-utils` format: destination path, optional `:vendor/...` source remap, and optional `|<sha1>` pin. Many entries note the Samsung firmware they were taken from (e.g., Galaxy S5 / S5 Mini builds) in comments.
+`common-proprietary-files.txt` uses the /e/OS `extract-utils` format: destination path, optional `:vendor/...` source remap, and optional `|<sha1>` pin. Many entries note the Samsung firmware they were taken from (e.g., Galaxy S5 / S5 Mini builds) in comments.
 
 ## Building the image
 
@@ -43,7 +43,7 @@ Select `lineage_milletwifi-userdebug` (or `-user`/`-eng`) and build with the sta
 
 ```bash
 bash -n extract-files.sh setup-makefiles.sh   # script syntax (verified: passes)
-git diff main..lineage-18.1                    # shows the two fstab-only commits
+git diff main..v1-r                    # shows the two fstab-only commits
 git diff --check                               # whitespace errors
 scripts/check-docs.sh                          # documentation consistency
 ```
@@ -53,8 +53,8 @@ scripts/check-docs.sh                          # documentation consistency
 | Symptom | Cause | Action |
 | ------- | ----- | ------ |
 | `error: This is a script in a common tree` | Script run directly instead of via the device tree | Run `./extract-files.sh` from `device/samsung/milletwifi` |
-| `Unable to find helper script` | Missing LineageOS `tools/extract-utils` | Run inside a synced source tree |
-| Build errors about `msm8226-common` | Missing sibling dependency | Sync `android_device_samsung_msm8226-common` per `lineage.dependencies` |
+| `Unable to find helper script` | Missing /e/OS `tools/extract-utils` | Run inside a synced source tree |
+| Build errors about `msm8226-common` | Missing sibling dependency | Sync `android_device_samsung_msm8226-common` per `aosp.dependencies` |
 | Wrong partition layout at boot | fstab/`BOARD_*PARTITION_SIZE` mismatch with device firmware | Compare `rootdir/etc/fstab.qcom` and `BoardConfigCommon.mk` against the target SKU |
 
 ---
@@ -67,9 +67,9 @@ scripts/check-docs.sh                          # documentation consistency
 
 ## المتطلبات المسبقة
 
-- شجرة مصدر LineageOS 18.1 (أندرويد 11) متزامَنة.
+- شجرة مصدر /e/OS (أندرويد 11) متزامَنة.
 - هذا المستودع في المسار `device/samsung/milletwifi-common`.
-- `device/samsung/msm8226-common` (مُعلَن في `lineage.dependencies`) و`android_kernel_samsung_milletwifi` في المسار `kernel/`.
+- `device/samsung/msm8226-common` (مُعلَن في `aosp.dependencies`) و`android_kernel_samsung_milletwifi` في المسار `kernel/`.
 - شجرة جهاز فردية مثل `android_device_samsung_milletwifi` في المسار `device/samsung/milletwifi`.
 - وصول `adb` إلى جهاز يعمل أو ROM مصنع مفكوك لاستخراج blobs.
 
@@ -89,7 +89,7 @@ cd device/samsung/milletwifi
 ./setup-makefiles.sh                # يعيد توليد ملفات makefiles للمورد فقط
 ```
 
-تشغّل سكربتات هذه الشجرة عندها `extract`/`write_makefiles` على `common-proprietary-files.txt` وتتصل بسكربتات `vendor/samsung/msm8226-common/`. وخارج شجرة LineageOS متزامَنة تفشل بالرسالة `Unable to find helper script` — وقد تم التحقق من ذلك في شجرة الجهاز المرافقة.
+تشغّل سكربتات هذه الشجرة عندها `extract`/`write_makefiles` على `common-proprietary-files.txt` وتتصل بسكربتات `vendor/samsung/msm8226-common/`. وخارج شجرة /e/OS متزامَنة تفشل بالرسالة `Unable to find helper script` — وقد تم التحقق من ذلك في شجرة الجهاز المرافقة.
 
 ## صيغة قائمة blobs
 
@@ -103,7 +103,7 @@ cd device/samsung/milletwifi
 
 ```bash
 bash -n extract-files.sh setup-makefiles.sh   # سلامة السكربتات (تم التحقق: ينجح)
-git diff main..lineage-18.1                    # يُظهر commitَي fstab فقط
+git diff main..v1-r                    # يُظهر commitَي fstab فقط
 git diff --check                               # أخطاء المسافات البيضاء
 scripts/check-docs.sh                          # اتساق الوثائق
 ```
@@ -113,8 +113,8 @@ scripts/check-docs.sh                          # اتساق الوثائق
 | العَرَض | السبب | الإجراء |
 | ------ | ----- | ------- |
 | `error: This is a script in a common tree` | تشغيل السكربت مباشرة بدلًا من شجرة الجهاز | شغّل `./extract-files.sh` من `device/samsung/milletwifi` |
-| `Unable to find helper script` | غياب `tools/extract-utils` الخاص بـ LineageOS | شغّل داخل شجرة مصدر متزامَنة |
-| أخطاء بناء تتعلق بـ `msm8226-common` | غياب التبعية الشقيقة | زامن `android_device_samsung_msm8226-common` وفق `lineage.dependencies` |
+| `Unable to find helper script` | غياب `tools/extract-utils` الخاص بـ /e/OS | شغّل داخل شجرة مصدر متزامَنة |
+| أخطاء بناء تتعلق بـ `msm8226-common` | غياب التبعية الشقيقة | زامن `android_device_samsung_msm8226-common` وفق `aosp.dependencies` |
 | تخطيط أقسام خاطئ عند الإقلاع | عدم تطابق fstab/`BOARD_*PARTITION_SIZE` مع firmware الجهاز | قارن `rootdir/etc/fstab.qcom` و`BoardConfigCommon.mk` مع SKU المستهدف |
 
 </div>

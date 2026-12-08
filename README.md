@@ -5,7 +5,7 @@
 <a id="english"></a>
 ## English
 
-Shared device configuration for Samsung Galaxy Tab 4 (millet) devices on LineageOS 18.1.
+Shared device configuration for Samsung Galaxy Tab 4 (millet) devices on /e/OS.
 
 [العربية](#arabic)
 
@@ -15,18 +15,18 @@ Shared device configuration for Samsung Galaxy Tab 4 (millet) devices on Lineage
 
 This repository is the common (shared) device tree for the Samsung Galaxy Tab 4 family, internally named `milletwifi-common`. It is consumed by per-device trees such as `android_device_samsung_milletwifi` and holds everything the devices share: board configuration (`BoardConfigCommon.mk`), product contents (`millet.mk`), audio and media configuration, keylayouts, recovery settings, SELinux additions, init hooks, library shims, system properties, the proprietary blob list, and the extraction scripts.
 
-It builds on `device/samsung/msm8226-common` (per `lineage.dependencies`) and the milletwifi kernel repository. The branch tracks LineageOS 18.1 (Android 11).
+It builds on `device/samsung/msm8226-common` (per `aosp.dependencies`) and the milletwifi kernel repository. The branch tracks /e/OS (Android 11).
 
 ## Status and verification scope
 
-- Verified in this repository: file contents, `bash -n` script syntax, and the diff between `main` and `lineage-18.1` (two fstab commits ahead).
-- Not verified: a full build (requires the synced LineageOS tree, the `msm8226-common` tree, the kernel tree, and extracted vendor blobs) and any on-device test. No hardware was attached.
+- Verified in this repository: file contents, `bash -n` script syntax, and the diff between `main` and `v1-r` (two fstab commits ahead).
+- Not verified: a full build (requires the synced /e/OS tree, the `msm8226-common` tree, the kernel tree, and extracted vendor blobs) and any on-device test. No hardware was attached.
 
 ## Features
 
 - Shared board configuration: kernel image/cmdline, boot image layout, partition sizes, display density.
 - Audio policy, mixer paths, media profiles, and codec configuration for MSM8226.
-- Radio (single-SIM) configuration and HIDL manifests for radio, light, and LineageOS live-display features.
+- Radio (single-SIM) configuration and HIDL manifests for radio, light, and /e/OS live-display features.
 - SELinux additions covering firmware partitions, TEE SPI data, and a kernel UART workaround.
 - Zram-backed swap tuning and low-RAM properties for the 1.5 GB device.
 - Proprietary blob manifest with pinned SHA-1 hashes.
@@ -54,7 +54,7 @@ This repository is the middle layer: device trees inherit `millet.mk` and `Board
 
 ## Getting started
 
-Place this repository at `device/samsung/milletwifi-common` inside a synced LineageOS 18.1 tree, alongside the per-device tree and the kernel repository (see `lineage.dependencies`). The extraction scripts must run from a device tree directory, not from this common tree:
+Place this repository at `device/samsung/milletwifi-common` inside a synced /e/OS tree, alongside the per-device tree and the kernel repository (see `aosp.dependencies`). The extraction scripts must run from a device tree directory, not from this common tree:
 
 ```bash
 # From device/samsung/milletwifi (the device tree):
@@ -101,7 +101,7 @@ Changes that affect all milletwifi devices belong here; device-specific changes 
 - Requires `android_device_samsung_msm8226-common`, which is not part of this workspace; builds fail without it.
 - Proprietary blobs must be extracted on a running device or from an expanded ROM; the blob list pins specific Samsung firmware versions.
 - The vendor security patch property is set to `2017-08-01`; current patch level is unverified.
-- `main` is two fstab commits behind `lineage-18.1`.
+- `main` is two fstab commits behind `v1-r`.
 
 ## Safety and disclaimer
 
@@ -129,7 +129,7 @@ Code is licensed under Apache-2.0 (see [LICENSE](LICENSE)); `init/init_millet.cp
 
 ## Credits
 
-LineageOS and CyanogenMod projects per file headers; Samsung for device firmware and blobs; The Linux Foundation for the init hook license lineage.
+/e/OS and CyanogenMod projects per file headers; Samsung for device firmware and blobs; The Linux Foundation for the init hook license lineage.
 
 ---
 
@@ -139,7 +139,7 @@ LineageOS and CyanogenMod projects per file headers; Samsung for device firmware
 
 ## العربية
 
-تهيئة أجهزة مشتركة (Common Device Configuration) لأجهزة Samsung Galaxy Tab 4 (‏millet‏) على LineageOS 18.1.
+تهيئة أجهزة مشتركة (Common Device Configuration) لأجهزة Samsung Galaxy Tab 4 (‏millet‏) على /e/OS.
 
 [English](#english)
 
@@ -147,18 +147,18 @@ LineageOS and CyanogenMod projects per file headers; Samsung for device firmware
 
 هذا المستودع هو شجرة الأجهزة المشتركة لعائلة Samsung Galaxy Tab 4، باسمها الداخلي `milletwifi-common`. تستهلكه أشجار الأجهزة الفردية مثل `android_device_samsung_milletwifi`، ويضم كل ما تتشاركه الأجهزة: تهيئة اللوحة (`BoardConfigCommon.mk`)، ومحتويات المنتج (`millet.mk`)، وتهيئة الصوت والوسائط، وتخطيطات المفاتيح، وإعدادات الاسترداد، وإضافات SELinux، وخطافات init، ومكتبات التجسير (shims)، وخصائص النظام، وقائمة الملفات الثنائية المملوكة، وسكربتات الاستخراج.
 
-يبني على `device/samsung/msm8226-common` (وفق `lineage.dependencies`) وعلى مستودع نواة milletwifi. الفرع يتتبع LineageOS 18.1 (أندرويد 11).
+يبني على `device/samsung/msm8226-common` (وفق `aosp.dependencies`) وعلى مستودع نواة milletwifi. الفرع يتتبع /e/OS (أندرويد 11).
 
 ## حالة المشروع ونطاق التحقق
 
-- تم التحقق في هذا المستودع: محتويات الملفات، وسلامة بناء السكربتات (`bash -n`)، والفرق بين `main` و`lineage-18.1` (متقدّم بcommitين خاصين بـ fstab).
-- لم يتم التحقق من: بناء كامل (يتطلب شجرة LineageOS متزامَنة وشجرة `msm8226-common` وشجرة النواة وملفات المورد المستخرجة)، وأي اختبار على جهاز. لم يُوصَل عتاد.
+- تم التحقق في هذا المستودع: محتويات الملفات، وسلامة بناء السكربتات (`bash -n`)، والفرق بين `main` و`v1-r` (متقدّم بcommitين خاصين بـ fstab).
+- لم يتم التحقق من: بناء كامل (يتطلب شجرة /e/OS متزامَنة وشجرة `msm8226-common` وشجرة النواة وملفات المورد المستخرجة)، وأي اختبار على جهاز. لم يُوصَل عتاد.
 
 ## المزايا
 
 - تهيئة لوحة مشتركة: صورة النواة وسطر الأوامر، وتخطيط صورة الإقلاع، وأحجام الأقسام، وكثافة الشاشة.
 - سياسة صوت ومزج مسارات وملفات وسائط وتهيئة مرمّزات لـ MSM8226.
-- تهيئة راديو (شريحة SIM واحدة) وبيانات HIDL للراديو والإضاءة وميزات LiveDisplay من LineageOS.
+- تهيئة راديو (شريحة SIM واحدة) وبيانات HIDL للراديو والإضاءة وميزات LiveDisplay من /e/OS.
 - إضافات SELinux تغطي أقسام البرنامج الثابت وبيانات TEE SPI وحل بديل لنواة UART.
 - ضبط zram والخصائص منخفضة الذاكرة (low-RAM) للجهاز ذا الـ 1.5 جيجابايت.
 - بيان blobs مملوكة ببصمات SHA-1 مثبتة.
@@ -188,7 +188,7 @@ LineageOS and CyanogenMod projects per file headers; Samsung for device firmware
 
 ## البدء السريع
 
-ضع هذا المستودع في المسار `device/samsung/milletwifi-common` داخل شجرة LineageOS 18.1 متزامَنة، بجانب شجرة الجهاز ومستودع النواة (راجع `lineage.dependencies`). يجب تشغيل سكربتات الاستخراج من مجلد شجرة الجهاز وليس من هذه الشجرة المشتركة:
+ضع هذا المستودع في المسار `device/samsung/milletwifi-common` داخل شجرة /e/OS متزامَنة، بجانب شجرة الجهاز ومستودع النواة (راجع `aosp.dependencies`). يجب تشغيل سكربتات الاستخراج من مجلد شجرة الجهاز وليس من هذه الشجرة المشتركة:
 
 ```bash
 # من داخل device/samsung/milletwifi (شجرة الجهاز):
@@ -235,7 +235,7 @@ android_device_samsung_milletwifi-common/
 - يتطلب `android_device_samsung_msm8226-common` وهو غير موجود في مساحة العمل هذه؛ وتفشل عمليات البناء دونه.
 - يجب استخراج الملفات الثنائية المملوكة من جهاز يعمل أو ROM مفكوك؛ وقائمة blobs تثبّت إصدارات firmware محددة من Samsung.
 - خاصية تصحيح أمان المورد مضبوطة على `2017-08-01`؛ مستوى التصحيح الحالي غير متحقق منه.
-- فرع `main` متأخر عن `lineage-18.1` بcommitين في fstab.
+- فرع `main` متأخر عن `v1-r` بcommitين في fstab.
 
 ## السلامة وإخلاء المسؤولية
 
@@ -263,6 +263,6 @@ android_device_samsung_milletwifi-common/
 
 ## الاعتمادات
 
-مشروعا LineageOS وCyanogenMod وفق رؤوس الملفات؛ وSamsung لبرنامجها الثنائي وملفات blobs؛ ومؤسسة Linux لأصل ترخيص خطاف init.
+مشروعا /e/OS وCyanogenMod وفق رؤوس الملفات؛ وSamsung لبرنامجها الثنائي وملفات blobs؛ ومؤسسة Linux لأصل ترخيص خطاف init.
 
 </div>
