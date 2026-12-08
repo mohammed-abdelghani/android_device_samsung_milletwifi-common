@@ -86,7 +86,7 @@ ro.qc.sdk.sensors.gestures=false
 net.tethering.noprovisioning=true
 
 # Vendor security patch level
-ro.crdroid.build.vendor_security_patch=2017-08-01
+ro.arrow.build.vendor_security_patch=2017-08-01
 
 # VIDC: debug_levels
 # 1:ERROR 2:HIGH 4:LOW 0:NOLOGS 7:AllLOGS
