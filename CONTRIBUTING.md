@@ -7,7 +7,7 @@
 
 ## How to contribute
 
-Submit changes as pull requests to the GitHub repository (`github.com/mohammed-abdelghani/android_device_samsung_milletwifi-common`), targeting `v1-r`.
+Submit changes as pull requests to the GitHub repository (`github.com/mohammed-abdelghani/android_device_samsung_milletwifi-common`), targeting `v1-q`.
 
 ## Change guidelines
 
@@ -19,7 +19,7 @@ Submit changes as pull requests to the GitHub repository (`github.com/mohammed-a
 
 ## Commit style
 
-Follow the existing history: short imperative subjects such as `fstab: reserve metadata space on /data for Android 11`.
+Follow the existing history: short imperative subjects such as `fstab: reserve metadata space on /data for Android 10`.
 
 ---
 
@@ -31,7 +31,7 @@ Follow the existing history: short imperative subjects such as `fstab: reserve m
 
 ## كيفية المساهمة
 
-قدّم التغييرات كطلبات سحب إلى مستودع GitHub (`github.com/mohammed-abdelghani/android_device_samsung_milletwifi-common`) مستهدفًا فرع `v1-r`.
+قدّم التغييرات كطلبات سحب إلى مستودع GitHub (`github.com/mohammed-abdelghani/android_device_samsung_milletwifi-common`) مستهدفًا فرع `v1-q`.
 
 ## إرشادات التغيير
 
@@ -43,6 +43,6 @@ Follow the existing history: short imperative subjects such as `fstab: reserve m
 
 ## أسلوب الالتزامات
 
-اتبع السجل الحالي: عناوين أمرية قصيرة مثل `fstab: reserve metadata space on /data for Android 11`.
+اتبع السجل الحالي: عناوين أمرية قصيرة مثل `fstab: reserve metadata space on /data for Android 10`.
 
 </div>
